@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pretty Girl ♡</title>
+<style>
+:root{--cream:#fffaf5;--paper:#fffdfb;--rose:#b85d70;--wine:#713847;--blush:#f7e4e5;--ink:#49363a;--gold:#c49a62}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#fff 0,#fff7f2 45%,#f6e7e4 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:850px;margin:0 auto;padding:36px 18px 60px}
+header{text-align:center;padding:28px 12px 22px}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(36px,8vw,58px);font-weight:normal;color:var(--wine);margin:14px 0 10px}
+.subtitle{font-size:17px;line-height:1.7;max-width:560px;margin:0 auto;color:#765e62}
+.heart{color:var(--rose);font-size:24px;margin:14px 0}
+.note{max-width:650px;margin:0 auto 28px;padding:20px 22px;background:rgba(255,255,255,.7);border:1px solid #efd9d7;border-radius:18px;text-align:center;line-height:1.7;box-shadow:0 8px 24px #70404a0b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:700px;margin:0 auto}
+.envelope{border:1px solid #e8c9ca;background:linear-gradient(145deg,#fffdfb,#fff2f0);border-radius:17px;min-height:124px;padding:18px 14px;cursor:pointer;color:var(--wine);box-shadow:0 5px 14px #6d39400c;transition:transform .18s,box-shadow .18s}
+.envelope:hover{transform:translateY(-3px);box-shadow:0 10px 22px #6d394018}
+.envelope .icon{font-size:27px;display:block;margin-bottom:8px}
+.envelope strong{font-size:17px;font-weight:normal;line-height:1.35;display:block}
+.envelope small{font:11px Arial,sans-serif;letter-spacing:1.1px;color:#a8797e;text-transform:uppercase;display:block;margin-top:8px}
+footer{text-align:center;margin:34px auto 0;color:#9a777a;font-size:13px}
+.overlay{position:fixed;inset:0;background:#39252dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.overlay.show{display:flex}
+.letter{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:22px;padding:30px 27px 24px;box-shadow:0 20px 70px #20101455;position:relative;border:1px solid #eed9d5}
+.letter .top{font:600 10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.letter h2{font-size:30px;font-weight:normal;color:var(--wine);margin:12px 0 20px}
+.message{font-size:17px;line-height:1.85;white-space:pre-line;color:#594448}
+.signoff{margin-top:22px;color:var(--rose);font-style:italic;font-size:17px}
+.close{margin-top:24px;border:0;border-radius:30px;padding:11px 20px;background:var(--wine);color:white;font-size:14px;cursor:pointer}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.envelope{min-height:105px}.wrap{padding-top:18px}.letter{padding:25px 21px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">A little something, just for you</div>
+  <h1>For my pretty girl</h1>
+  <div class="heart">♡</div>
+  <p class="subtitle">A few little letters for the days when you need a smile, a reminder, or just a little bit of me.</p>
+</header>
+<section class="note">
+  You don't have to open these in any order. Pick whichever one feels right in the moment.
+  And if you ever need a reminder, there's always another little reason to know how loved you are. ♡
+</section>
+<section class="grid" aria-label="Choose a letter">
+  <button class="envelope" data-letter="miss"><span class="icon">💌</span><strong>Open when you miss me</strong><small> a little piece of me</small></button>
+  <button class="envelope" data-letter="bad"><span class="icon">🌷</span><strong>Open when you're having a bad day</strong><small>take a breath</small></button>
+  <button class="envelope" data-letter="doubt"><span class="icon">✨</span><strong>Open when you doubt yourself</strong><small>see yourself how I do</small></button>
+  <button class="envelope" data-letter="laugh"><span class="icon">♡</span><strong>Open when you need a laugh</strong><small>for your silly side</small></button>
+  <button class="envelope" data-letter="sleep"><span class="icon">🌙</span><strong>Open when you can't fall asleep</strong><small>a quiet reminder</small></button>
+  <button class="envelope" data-letter="love"><span class="icon">❤️</span><strong>Open when you need to remember I love you</strong><small>always and in all ways</small></button>
+  <button class="envelope" data-letter="hug"><span class="icon">🫶</span><strong>Open when you need a hug</strong><small>the biggest one</small></button>
+  <button class="envelope" data-letter="special"><span class="icon">🎀</span><strong>Open when you need to feel special</strong><small>because you are</small></button>
+</section>
+<footer>Made with love, just for you. <span style="color:#b85d70">♡</span></footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <article class="letter">
+    <div class="top">A little letter for you ♡</div>
+    <h2 id="letterTitle"></h2>
+    <div class="message" id="message"></div>
+    <div class="signoff">your handsome boy</div>
+    <button class="close" id="close">Keep this close ♡</button>
+  </article>
+</div>
+<script>
+const letters={
+miss:{title:"When you miss me",body:`I wish I could be right there with you too. I'd pull you close, probably bother you a little, and make sure you knew you weren't getting rid of me anytime soon.
+
+Until I can do that in person, just remember that even when we're doing our own things, you're still someone I think about throughout my day. I love the little life we're building together — the study dates, our games, the food stops, and all the ordinary moments that somehow become my favourites.
+
+I'm sending you the biggest hug. Save me one when I see you. ♡`},
+bad:{title:"When you're having a bad day",body:`First, take a breath, pretty girl. You don't have to fix everything all at once, and you don't have to be okay every second of every day.
+
+I know you put so much pressure on yourself because you care and because you want to do well. But one difficult day, one result, or one thing not going to plan doesn't take away from how capable you are.
+
+I hope you give yourself even a little of the patience and kindness you give to everyone else. I'm on your team, always. We can take the day one little piece at a time. ♡`},
+doubt:{title:"When you doubt yourself",body:`There's so much about you that I wish you could see through my eyes.
+
+I see someone creative, determined, independent, courageous, and so much more capable than she sometimes gives herself credit for. I see how hard you work for the things you care about, and how you keep going even when things feel difficult.
+
+You don't need to have everything figured out to be someone I'm proud of. I hope you never measure your worth by one grade, one bad day, or one moment when you don't feel like yourself.
+
+I believe in you. And I hope, little by little, you believe in yourself the way I do. ♡`},
+laugh:{title:"When you need a laugh",body:`I hope you're smiling already, because I can picture that mischievous little giggle of yours.
+
+I love when you get silly, stick your tongue out, or give me that look like you're up to something. And your dimples? Honestly unfair. You make it very hard for me to pretend I'm annoyed with you.
+
+If this letter didn't make you laugh, then I guess I'll just have to come bother you in person and try again. That's a promise. ♡`},
+sleep:{title:"When you can't fall asleep",body:`Put your phone down for a second, get comfy, and let your shoulders relax.
+
+You don't need to solve tomorrow tonight. Whatever is waiting for you can wait until morning. Right now, you deserve some rest.
+
+Imagine we're curled up together after a long day, with nowhere else we need to be and nothing we need to rush off to do. I'd give you a kiss on the forehead, tell you I love you, and remind you that you can let the day go.
+
+Sleep well, pretty girl. ♡`},
+love:{title:"When you need to remember I love you",body:`I love you on the exciting days and the completely ordinary ones. I love you when we're out doing something fun, and I love you when we're just sitting beside each other doing our own things.
+
+I love your smile, your eyes when they light up, your dimples, your laugh, and all the little things you probably don't even notice you do. I love how much heart you put into the things that matter to you.
+
+You never have to earn my love by being perfect, having a good day, or doing everything right. I'm grateful that I get to love you exactly as you are. ♡`},
+hug:{title:"When you need a hug",body:`Consider this your official, very long, very tight hug.
+
+I'd pull you in, wrap my arms around you, and hold you for as long as you needed. No pressure to talk, explain, or make anything better. You can just be.
+
+If I were there, I'd probably sneak in a kiss too. Maybe more than one. Okay, definitely more than one.
+
+I love you. I'm sending all of that to you until I can give it to you properly. ♡`},
+special:{title:"When you need to feel special",body:`I hope you know how special you are to me.
+
+You make the smallest things feel like memories I want to keep. A quick food run, studying together, laughing over something ridiculous, playing dodgeball, or just getting to see your face can turn an ordinary day into a good one.
+
+I'm proud to be your person. I love getting to cheer you on, make you smile, do little things for you, and keep making memories with you.
+
+You deserve to feel loved, appreciated, and celebrated — not just on special occasions, but on random Tuesdays too. ♡`}
+};
+const overlay=document.getElementById('overlay');
+document.querySelectorAll('.envelope').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=letters[btn.dataset.letter];
+ document.getElementById('letterTitle').textContent=item.title;
+ document.getElementById('message').textContent=item.body;
+ overlay.classList.add('show');
+}));
+document.getElementById('close').addEventListener('click',()=>overlay.classList.remove('show'));
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('show')});
+</script>
+</body>
+</html>
